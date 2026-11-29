@@ -31,7 +31,6 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: 96px;
 }
 
 body {
@@ -89,11 +88,8 @@ body {
   }
 }
 
-/* Floating sticky bar: logo left, links, one outline button right. */
+/* Top bar: logo left, links, one outline button right. */
 .header {
-  position: sticky;
-  top: 16px;
-  z-index: 10;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -517,7 +513,6 @@ kbd {
   }
 
   .header {
-    top: 12px;
     margin-bottom: 64px;
     padding-left: 16px;
   }
