@@ -513,14 +513,19 @@ kbd {
   }
 
   .header {
+    flex-wrap: nowrap;
+    gap: 12px;
     margin-bottom: 64px;
     padding-left: 16px;
   }
 
-  .nav {
-    order: 3;
-    width: 100%;
-    padding: 4px 0 2px;
+  .site-name {
+    white-space: nowrap;
+  }
+
+  .nav ul {
+    flex-wrap: nowrap;
+    gap: 12px;
   }
 
   .title {
