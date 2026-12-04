@@ -9,7 +9,7 @@ readingTime = false
 
 My fiancée and I are in a long distance relationship. We have a place together, but unfortunately, I can't always be there. We're constantly sending each other photos of little things throughout the day, and I thought it would be nice to have a way to share those moments outside of our phones.
 
-Pic Board started there. I wanted a picture frame in our apartment that I could send photos to from wherever I was. She wouldn't need to open an app or check her phone. The photo would just be there the next time she looked at the frame.
+Pic Board started there. I wanted a picture frame in our apartment that I could send photos to, wherever I happened to be. She wouldn't have to open an app or check her phone. The photo would just be there the next time she glanced at the frame.
 
 While working on it, I started thinking about how nice it would be if my parents, brother, and grandparents had one too, so we could all share little moments from our lives without keeping up with another group chat. Now I'm building them for the whole family.
 
