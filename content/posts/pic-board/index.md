@@ -7,7 +7,7 @@ description = "E-paper photo frames that let my family share photos with each ot
 readingTime = false
 +++
 
-My fiancée and I are in a long-distance relationship. We have a place together, but unfortunately, I can't always be there. We're constantly sending each other photos of little things throughout the day, and I thought it would be nice to have a way to share those moments outside of our phones.
+My fiancée and I are in a long distance relationship. We have a place together, but unfortunately, I can't always be there. We're constantly sending each other photos of little things throughout the day, and I thought it would be nice to have a way to share those moments outside of our phones.
 
 Pic Board started there. I wanted a picture frame in our apartment that I could send photos to from wherever I was. She wouldn't need to open an app or check her phone. The photo would just be there the next time she looked at the frame.
 
@@ -25,7 +25,7 @@ I built a small web app where you can upload a photo from your phone and crop it
 
 <img class="img-small" src="web-app.png" alt="Photo uploading page from webapp" width="1027" height="1266" loading="lazy">
 
-Since the display only supports six colors, I use Pillow and Floyd-Steinberg dithering to convert the photos. Dithering keeps a lot more of the detail and shading than just snapping each pixel to the closest of the six colors.
+Since the display only supports six colors, I use Pillow and Floyd Steinberg dithering to convert the photos. Dithering keeps a lot more of the detail and shading than just snapping each pixel to the closest of the six colors.
 
 Here's what that looks like with a photo of my cat, Cosmo. On the left is the original, cropped to 800x480, and on the right is the exact bitmap the frame receives.
 
@@ -58,9 +58,9 @@ Instead, I built everything on AWS using serverless services. It's probably over
 
 Most of my work as a DevOps engineer involves running containers on ECS and managing the infrastructure around services that use things like SNS, queues, and RabbitMQ. I spend a lot of time making sure other people's applications run properly, but I don't always get the opportunity to write the applications themselves.
 
-With this project, I wanted to build an event-driven application from start to finish. I got to spend more time working directly with API Gateway and learn Cognito, which we don't use at work. It's one thing to provision these services with Terraform and another to build an application that actually uses them.
+With this project, I wanted to build an event driven application from start to finish. I got to spend more time working directly with API Gateway and learn Cognito, which we don't use at work. It's one thing to provision these services with Terraform and another to build an application that actually uses them.
 
-I could have had AI write the Lambda functions for me, but I wanted to understand how everything fit together. I enjoy working with AWS, and having something my family will actually use gives me a good reason to keep learning.
+I enjoy working with AWS, and having something my family will actually use gives me a good reason to keep learning.
 
 ## Infrastructure
 
