@@ -1,7 +1,7 @@
 +++
 title = "Pic Board"
 date = "2026-11-21"
-draft = true
+draft = false
 tags = ["esp32", "e-paper", "aws", "terraform"]
 description = "E-paper photo frames that let my family share photos with each other."
 readingTime = false
@@ -9,13 +9,11 @@ readingTime = false
 
 My fiancée and I are in a long-distance relationship. We have a place together, but unfortunately, I can't always be there. We're constantly sending each other photos of little things throughout the day, and I thought it would be nice to have a way to share those moments outside of our phones.
 
-That's where the idea for Pic Board came from. I wanted to build a digital picture frame for our apartment that I could send photos to, no matter where I was. She wouldn't need to open an app or check her phone. The photo would just be there the next time she looked at the frame.
+Pic Board started there. I wanted a picture frame in our apartment that I could send photos to from wherever I was. She wouldn't need to open an app or check her phone. The photo would just be there the next time she looked at the frame.
 
-While working on it, I started thinking about how nice it would be if my parents, brother, and grandparents had one too. We could all share little moments from our lives without having to keep up with another group chat.
+While working on it, I started thinking about how nice it would be if my parents, brother, and grandparents had one too, so we could all share little moments from our lives without keeping up with another group chat. Now I'm building them for the whole family.
 
-What started as a small project for my fiancée turned into something I wanted to build for my entire family.
-
-![Pic Board frame on the wall](frame.jpeg)
+![Pic Board frame](frame.jpeg)
 
 I'm using the [Seeed reTerminal E1002](https://www.seeedstudio.com/reTerminal-E1002-p-6533.html) for the frames. It has an e-paper display and a battery, which makes it a good fit for something I want to leave sitting on a desk or hanging on a wall. The display only needs power to change the image, so the device can spend most of its time asleep.
 
@@ -27,18 +25,7 @@ I built a small web app where you can upload a photo from your phone and crop it
 
 <img class="img-small" src="web-app.png" alt="Photo uploading page from webapp" width="1027" height="1266" loading="lazy">
 
-Since the display only supports six colors, I use Pillow and Floyd-Steinberg dithering to convert the photos. This helps preserve some of the detail and shading that would otherwise be lost when reducing the image to such a limited color palette.
-
-```python
-def to_codes(img: Image.Image) -> list[int]:
-    """Cover-crop to 800x480, Floyd-Steinberg dither to the 6 inks, return one code per pixel."""
-    img = ImageOps.fit(ImageOps.exif_transpose(img).convert("RGB"), (W, H), Image.LANCZOS)
-    pal = Image.new("P", (1, 1))
-    flat = [c for rgb, _ in PALETTE for c in rgb]
-    pal.putpalette(flat + flat[:3] * (256 - len(PALETTE)))
-    idx = img.quantize(palette=pal, dither=Image.Dither.FLOYDSTEINBERG)
-    return [PALETTE[i][1] for i in idx.get_flattened_data()]
-```
+Since the display only supports six colors, I use Pillow and Floyd-Steinberg dithering to convert the photos. Dithering keeps a lot more of the detail and shading than just snapping each pixel to the closest of the six colors.
 
 Here's what that looks like with a photo of my cat, Cosmo. On the left is the original, cropped to 800x480, and on the right is the exact bitmap the frame receives.
 
@@ -81,17 +68,13 @@ I could have had AI write the Lambda functions for me, but I wanted to understan
 
 The backend is written in Python and runs on ARM64 Lambda functions behind an API Gateway HTTP API. I use DynamoDB in on-demand mode, private S3 buckets for storage, Cognito for authentication, and CloudFront to serve the web app.
 
-Everything is managed with Terraform, and the whole thing costs me less than $2 a month to run.
-
-I took a similar approach with my [Abfahrt Board](/posts/abfahrt-board/) project. I try to keep the firmware as simple as possible and let the backend handle most of the work.
+Everything is managed with Terraform.
 
 ## Setting up a frame
 
 Both of my frames run the same firmware, without any credentials specific to the household baked into it.
 
-When you first turn on a frame, it creates its own Wi-Fi network. You connect to it from your phone, select your home network, and enter your Wi-Fi details. The frame then displays a short pairing code that you enter in the web app to link it to your account.
-
-Once that's done, there's nothing else I need to configure on the device.
+When you first turn on a frame, it creates its own Wi-Fi network. You connect to it from your phone, select your home network, and enter your Wi-Fi details. The frame then displays a short pairing code that you enter in the web app to link it to your account. After that, I don't need to configure anything on the device.
 
 ## Firmware updates
 
@@ -101,8 +84,8 @@ Since these frames are going to be in different homes, I wanted to be able to up
 
 ## Final thoughts
 
-My favorite part of this project is being able to take a photo, upload it, and know that it'll show up on a frame in my parents' house or my fiancée's apartment the next time it checks in.
+My favorite part of this project is being able to take a photo, upload it, and know that it'll show up on the frames in our apartment and at my parents' house the next time they check in.
 
 The photos don't always come out perfectly with only six colors, but there's something nice about having them displayed on e-paper. It looks more like a printed photograph than another screen in the house.
 
-I'm happy with how it turned out, and I'm looking forward to getting more of them into my family's homes.
+I'm happy with how it turned out, and next I want to get more of them into my family's homes.

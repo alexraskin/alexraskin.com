@@ -19,9 +19,9 @@ The full setup is public in my [infrastructure repo](https://github.com/alexrask
 
 ![Homelab Diagram](diagram.svg)
 
-Terraform builds the cluster, not just the VMs. One apply creates the VMs, pushes a machine config to each node, and bootstraps etcd.
+Terraform builds the whole cluster. One apply creates the VMs, pushes a machine config to each node, and bootstraps etcd.
 
-One file is the source of truth. `cluster.auto.tfvars.json` holds every address, VM ID, disk size, the VIP, and the Talos and Kubernetes versions. Terraform reads it. My scripts read the same file with `jq`. There is no second copy.
+Everything comes from one file. `cluster.auto.tfvars.json` holds every address, VM ID, disk size, the VIP, and the Talos and Kubernetes versions. Terraform reads it, and my scripts read the same file with `jq`.
 
 There is no golden image, no cloud-init, and no Ansible step after. The whole thing rebuilds from a `terraform apply` and a git push.
 
@@ -35,9 +35,9 @@ mise run status
 
 ## How it fits together
 
-Cilium is the CNI. I install it outside Flux on purpose. Nothing that reconciles from inside the cluster can install the reason the cluster has a pod network.
+Cilium is the CNI. I install it outside Flux on purpose. Flux runs inside the cluster, so it cannot install the thing that gives the cluster its pod network.
 
-Flux owns everything above that. Everything in `apps/` is deployed by Flux. Image tags are rewritten into git by image-automation, not by me.
+Flux deploys everything above that, which is everything in `apps/`. Flux image automation commits new image tags to git, so I never bump them by hand.
 
 Storage is static. Talos ships no provisioner, so most volumes are written by hand and pinned to a node.
 
@@ -49,9 +49,7 @@ Secrets are SOPS encrypted to a single age key. The key lives in 1Password. Noth
 
 ## Reaching it
 
-No port is open to the internet at home.
-
-Nothing in the cluster is public. I reach it over Tailscale. My homelab firewall has nothing to forward.
+Nothing in the cluster is public, and no port is open to the internet at home. I reach it over Tailscale, so my homelab firewall has nothing to forward.
 
 Talos cannot run `tailscaled` itself. The Tailscale operator runs in the cluster instead. A Connector re-advertises the cluster subnet, so `kubectl` works from anywhere. Individual services get their own tailnet device and a MagicDNS name.
 
@@ -59,13 +57,13 @@ The only public port I have is on a small NixOS VM in Oracle Cloud. HAProxy term
 
 ![Grafana dashboard for the cloud edge VM](edge.png)
 
-Plex streams go out through that VM, so the dashboard tracks egress per month. The free tier never surprises me.
+Plex streams go out through that VM, so the dashboard tracks egress per month and the free tier never surprises me.
 
 ## Watching it
 
 Monitoring is kube-prometheus-stack. Logs go to Loki, with chunks in R2.
 
-The Proxmox host is scraped by `pve-exporter`. One box, ten guests, and every VM's CPU, memory, disk, and network on one page.
+`pve-exporter` scrapes the Proxmox host, so one page shows the box, its ten guests, and every VM's CPU, memory, disk, and network.
 
 ![Grafana dashboard for the Proxmox host and its guests](pve.png)
 
@@ -83,7 +81,7 @@ Those red bars on `cloud-edge` were me rebooting it.
 
 ## Why I keep it this way
 
-I learn more from running this than from a cluster that hides everything. I broke most of this at least once. That is the point.
+I learn more from running this than from a cluster that hides everything, and I have broken most of it at least once along the way.
 
 It is also useful. It hosts my own services, gives me a real place to test ideas from work, and it stays up when one node goes down.
 

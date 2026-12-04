@@ -15,6 +15,11 @@ shellcheck = "0.11"
 description = "Dev server on http://localhost:1313"
 run = "hugo server"
 
+[tasks.new]
+description = "Create a draft post bundle: mise run new <slug>"
+usage = 'arg "<slug>" help="URL slug, e.g. my-new-post"'
+run = 'hugo new content "posts/${usage_slug}"'
+
 [tasks.build]
 description = "Production build into public/"
 run = 'hugo --gc --minify --cleanDestinationDir'

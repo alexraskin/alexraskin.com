@@ -103,9 +103,11 @@ body {
 }
 
 .site-name {
+  position: relative;
+  top: -2px;
   margin-right: auto;
   color: var(--fg);
-  font: 400 20px/1 "Nose Transport", var(--mono);
+  font: 400 24px/1 "Nose Transport", var(--mono);
   text-decoration: none;
 }
 
@@ -515,6 +517,7 @@ kbd {
   }
 
   .site-name {
+    font-size: 20px;
     white-space: nowrap;
   }
 
