@@ -87,57 +87,131 @@ body {
   }
 }
 
-/* Top bar: logo left, links, one outline button right. */
+/* Floating pill nav, centered: home chip, divider, links; current page is a filled pill. */
 .header {
+  position: sticky;
+  top: 12px;
+  z-index: 10;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 20px;
+  justify-content: center;
   margin-bottom: 96px;
-  padding: 8px 8px 8px 20px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-btn);
-  background: rgb(15 15 18 / 0.72);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%);
 }
 
-.site-name {
-  position: relative;
-  top: -2px;
-  margin-right: auto;
-  color: var(--fg);
-  font: 400 24px/1 "Nose Transport", var(--mono);
-  text-decoration: none;
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 6px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgb(15 15 18 / 0.72);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.4);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  scrollbar-width: none;
 }
 
 .nav ul {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px 20px;
+  gap: 2px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
   color: var(--fg-muted);
-  font: 500 12px/18px var(--mono);
-  letter-spacing: 0.02em;
+  font: 600 13px/18px var(--mono);
   text-decoration: none;
-  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.2s, background-color 0.2s;
 }
 
-.nav a:hover,
-.nav a[aria-current="page"] {
+.nav a:hover {
+  background: var(--surface-2);
   color: var(--fg);
 }
 
 .nav a[aria-current="page"] {
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
+  background: color-mix(in srgb, var(--accent) 22%, var(--surface));
+  color: var(--accent-text);
+}
+
+.nav__home {
+  color: var(--fg);
+}
+
+.nav__home svg {
+  flex: none;
+}
+
+.nav__divider {
+  flex: none;
+  width: 1px;
+  height: 24px;
+  margin: 0 6px;
+  background: var(--border);
+}
+
+/* Small rounded tag/button; used for tags, footer links, counts. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  color: var(--accent-text);
+  font: 600 12px/18px var(--mono);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.chip:hover {
+  background: color-mix(in srgb, var(--accent) 30%, var(--surface));
+  color: var(--fg);
+}
+
+.chip__count {
+  color: var(--faint);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags--cloud {
+  gap: 10px;
+  margin-top: 40px;
+}
+
+.tags--cloud .chip {
+  padding: 6px 16px;
+  font-size: 14px;
+}
+
+.list-meta {
+  margin: 0 0 40px;
+  color: var(--fg-muted);
+  font-size: 13px;
+  line-height: 22px;
+}
+
+.list-meta a {
+  font-weight: 600;
 }
 
 /* ---------- Text ---------- */
@@ -419,7 +493,7 @@ kbd {
 
 .post-list {
   display: grid;
-  gap: 12px;
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -430,44 +504,142 @@ kbd {
   margin-top: 40px;
 }
 
-.post-list a {
-  display: block;
-  padding: 24px;
+.card {
+  position: relative;
+  padding: 20px 20px 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--surface);
-  color: var(--fg);
-  text-decoration: none;
-  transition: border-color 0.2s, background-color 0.2s;
+  transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
 }
 
-.post-list a:hover {
-  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+.card:hover {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
   background: var(--surface-2);
+  transform: translateY(-2px);
 }
 
-.post-list__title {
-  display: block;
-  font: 400 20px/1.3 "Nose Transport", var(--mono);
+.card__title {
+  margin: 0;
+  font: 400 22px/1.3 "Nose Transport", var(--mono);
   text-wrap: balance;
 }
 
-.post-list__description {
-  display: block;
-  margin: 8px 0 12px;
+/* Whole card is clickable; tag chips sit above the stretched link. */
+.card__title a {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.card__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.card__description {
+  margin: 8px 0 0;
   color: var(--fg-muted);
 }
 
-.post-list time {
-  display: block;
-  margin-top: 8px;
-  color: var(--fg-muted);
+.card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.card__footer time {
+  color: var(--faint);
   font: 500 12px/18px var(--mono);
-  text-transform: uppercase;
 }
 
-.post-list__description + time {
-  margin-top: 0;
+.card .tags {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Setup page accordion ---------- */
+
+.spec {
+  margin: 0 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-btn);
+  background: var(--surface);
+  transition: border-color 0.2s;
+}
+
+.spec:hover,
+.spec[open] {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+}
+
+.spec summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  color: var(--fg-muted);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.spec summary::-webkit-details-marker {
+  display: none;
+}
+
+.spec summary::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: 0 4px 4px 2px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s, margin 0.2s;
+}
+
+.spec[open] summary {
+  color: var(--fg);
+}
+
+.spec[open] summary::before {
+  margin: 4px 4px 0 2px;
+  transform: rotate(-135deg);
+}
+
+.spec summary:hover {
+  color: var(--fg);
+}
+
+.spec__body {
+  padding: 0 18px 4px;
+}
+
+.spec__body table {
+  margin-bottom: 14px;
+}
+
+/* Two-column key/value tables: hide the empty header row, mute the key column. */
+.spec__body thead {
+  display: none;
+}
+
+.spec__body tr:last-child td {
+  border-bottom: 0;
+}
+
+.spec__body td:first-child {
+  width: 40%;
+  color: var(--fg-muted);
 }
 
 /* ---------- PGP tool ---------- */
@@ -619,32 +791,33 @@ kbd {
 
 .footer {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 24px;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
   margin-top: 128px;
-  padding-top: 24px;
+  padding-top: 32px;
   border-top: 1px solid var(--border);
   color: var(--fg-muted);
   font: 400 13px/18px var(--mono);
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
 }
 
 .footer__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 20px;
+  justify-content: center;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.footer a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.footer a:hover {
-  color: var(--fg);
+.footer__built {
+  color: var(--faint);
 }
 
 /* ---------- Small screens, motion & print ---------- */
@@ -655,20 +828,20 @@ kbd {
   }
 
   .header {
-    flex-wrap: nowrap;
-    gap: 12px;
-    margin-bottom: 64px;
-    padding-left: 16px;
+    margin-bottom: 56px;
   }
 
-  .site-name {
-    font-size: 20px;
-    white-space: nowrap;
+  .nav a {
+    padding: 8px 10px;
   }
 
-  .nav ul {
-    flex-wrap: nowrap;
-    gap: 12px;
+  /* Home chip collapses to the icon so the links fit. */
+  .nav__home span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
   .title {
@@ -682,8 +855,8 @@ kbd {
 
   .prose h2 { font-size: 24px; }
 
-  .post-list a {
-    padding: 20px;
+  .card {
+    padding: 16px 16px 12px;
   }
 }
 

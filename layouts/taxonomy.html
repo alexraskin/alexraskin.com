@@ -1,8 +1,8 @@
 {{ define "main" }}
   <h1 class="title">{{ .Title }}</h1>
-  <ul class="post-list">
+  <ul class="tags tags--cloud">
     {{- range .Data.Terms.ByCount }}
-    <li><a href="{{ .Page.RelPermalink }}"><span class="post-list__title">{{ .Name }}</span><time>{{ .Count }} {{ cond (eq .Count 1) "post" "posts" }}</time></a></li>
+    <li><a class="chip" href="{{ .Page.RelPermalink }}">{{ .Name }} <span class="chip__count">{{ .Count }}</span></a></li>
     {{- end }}
   </ul>
 {{ end }}

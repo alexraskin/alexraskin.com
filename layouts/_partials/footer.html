@@ -1,8 +1,7 @@
 <footer class="footer">
-  <span>built with <a href="https://gohugo.io" rel="noopener">hugo</a></span>
   <ul class="footer__links">
-    {{- with site.Params.github }}<li><a href="{{ . }}" rel="me noopener">GitHub</a></li>{{ end }}
-    {{- with site.Params.twitterURL }}<li><a href="{{ . }}" rel="me noopener">Twitter</a></li>{{ end }}
-    <li><a href="{{ "/pgp/" | relURL }}">PGP</a></li>
+    {{- with site.Params.github }}<li><a class="chip" href="{{ . }}" rel="me noopener">GitHub</a></li>{{ end }}
+    {{- with site.Params.twitterURL }}<li><a class="chip" href="{{ . }}" rel="me noopener">Twitter</a></li>{{ end }}
   </ul>
+  <p class="footer__built">Built with <a class="chip" href="https://gohugo.io" rel="noopener">Hugo</a></p>
 </footer>

@@ -1,5 +1,9 @@
 {{ define "main" }}
   <h1 class="title">{{ .Title }}</h1>
+  <p class="list-meta">
+    {{- with site.Taxonomies.tags }}<a href="{{ "/tags/" | relURL }}">Filter by tag</a><br>{{ end -}}
+    {{ len .Pages }} {{ cond (eq (len .Pages) 1) "post" "posts" }} in total
+  </p>
   {{- with .Content }}
   <div class="prose">{{ . }}</div>
   {{- end }}

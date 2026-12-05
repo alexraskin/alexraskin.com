@@ -1,0 +1,7 @@
+{{- /* Collapsible spec group: {{< spec "PC" >}} markdown {{< /spec >}}. Add open=true to start expanded. */ -}}
+<details class="spec"{{ if .Get "open" }} open{{ end }}>
+  <summary>{{ .Get 0 | default (.Get "title") }}</summary>
+  <div class="spec__body">
+    {{ .Inner | .Page.RenderString (dict "display" "block") }}
+  </div>
+</details>

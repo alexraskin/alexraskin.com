@@ -7,14 +7,19 @@
 {{- end }}
 <ul class="post-list">
   {{- range $pages }}
-  <li>
-    <a href="{{ .RelPermalink }}">
-      <span class="post-list__title">{{ .Title | markdownify }}</span>
-      {{- if $descriptions }}{{ with .Description }}
-      <span class="post-list__description">{{ . | plainify }}</span>
-      {{- end }}{{ end }}
+  <li class="card">
+    <h2 class="card__title"><a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a></h2>
+    {{- if $descriptions }}{{ with .Description }}
+    <p class="card__description">{{ . | plainify }}</p>
+    {{- end }}{{ end }}
+    <div class="card__footer">
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (site.Params.dateFormat | default "January 2, 2006") }}</time>
-    </a>
+      {{- with .GetTerms "tags" }}
+      <ul class="tags" aria-label="Tags">
+        {{- range . }}<li><a class="chip" href="{{ .RelPermalink }}">{{ .LinkTitle | lower }}</a></li>{{ end }}
+      </ul>
+      {{- end }}
+    </div>
   </li>
   {{- end }}
 </ul>
