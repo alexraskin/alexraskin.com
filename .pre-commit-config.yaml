@@ -2,6 +2,8 @@ minimum_pre_commit_version: "3.5.0"
 default_install_hook_types: [pre-commit, pre-push]
 default_stages: [pre-commit]
 fail_fast: false
+# Vendored minified libraries: identifiers trip codespell, and parser constants trip key detectors.
+exclude: ^assets/js/vendor/
 
 repos:
   - repo: https://github.com/antonbabenko/pre-commit-terraform
@@ -62,8 +64,6 @@ repos:
       - id: trailing-whitespace
       - id: check-merge-conflict
       - id: detect-private-key
-        # OpenPGP.js embeds the private-key armor header as a parser constant, not a real key.
-        exclude: ^assets/js/vendor/openpgp\.min\.js$
       - id: check-case-conflict
       - id: mixed-line-ending
       - id: check-added-large-files
