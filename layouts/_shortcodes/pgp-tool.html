@@ -1,0 +1,44 @@
+{{- /*
+  In-browser encrypt / verify against the site's public key.
+  Usage: {{< pgp-tool fingerprint="EA38..." >}}
+  Nothing leaves the browser; OpenPGP.js loads only on first use.
+*/ -}}
+{{- $openpgp := resources.Get "js/vendor/openpgp.min.js" | fingerprint -}}
+{{- $js := resources.Get "js/pgp-tool.js" | minify | fingerprint -}}
+<section class="pgp-tool" hidden
+  data-key="{{ "pgp.asc" | relURL }}"
+  data-fingerprint="{{ .Get "fingerprint" }}"
+  data-openpgp="{{ $openpgp.RelPermalink }}"
+  data-mailto="{{ .Get "email" }}">
+  <div class="pgp-tool__tabs" role="tablist" aria-label="PGP tool">
+    <button type="button" role="tab" id="pgp-tab-encrypt" aria-controls="pgp-panel-encrypt" aria-selected="true">Encrypt</button>
+    <button type="button" role="tab" id="pgp-tab-verify" aria-controls="pgp-panel-verify" aria-selected="false" tabindex="-1">Verify</button>
+  </div>
+
+  <div class="pgp-tool__panel" role="tabpanel" id="pgp-panel-encrypt" aria-labelledby="pgp-tab-encrypt">
+    <label for="pgp-plain">Message</label>
+    <textarea id="pgp-plain" rows="6" spellcheck="true" placeholder="Write something only I can read…"></textarea>
+    <div class="pgp-tool__actions">
+      <button type="button" class="btn btn--primary" data-action="encrypt">Encrypt</button>
+    </div>
+
+    <label for="pgp-cipher">Encrypted</label>
+    <textarea id="pgp-cipher" rows="6" readonly spellcheck="false" placeholder="-----BEGIN PGP MESSAGE-----"></textarea>
+    <div class="pgp-tool__actions">
+      <button type="button" class="btn" data-action="copy" disabled>Copy</button>
+      <a class="btn" data-action="mail" aria-disabled="true">Email it</a>
+    </div>
+  </div>
+
+  <div class="pgp-tool__panel" role="tabpanel" id="pgp-panel-verify" aria-labelledby="pgp-tab-verify" hidden>
+    <label for="pgp-signed">Signed message</label>
+    <textarea id="pgp-signed" rows="10" spellcheck="false" placeholder="-----BEGIN PGP SIGNED MESSAGE-----"></textarea>
+    <div class="pgp-tool__actions">
+      <button type="button" class="btn btn--primary" data-action="verify">Verify</button>
+    </div>
+  </div>
+
+  <p class="pgp-tool__status" role="status" aria-live="polite"></p>
+</section>
+<noscript><p>The encrypt / verify tool needs JavaScript. Use <code>gpg</code> instead, below.</p></noscript>
+<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>

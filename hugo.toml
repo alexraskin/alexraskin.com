@@ -44,7 +44,7 @@ pagination.pagerSize = 5
     cloudFrontDistributionID = "E1MLOWZLXWD8KN"
 
   [[deployment.matchers]]
-    pattern = "^(css|fonts)/"
+    pattern = "^(css|fonts|js)/"
     cacheControl = "public, max-age=31536000, immutable"
 
   [[deployment.matchers]]
