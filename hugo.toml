@@ -34,7 +34,7 @@ pagination.pagerSize = 5
     weight = 3
   [[menu.main]]
     name = "CV"
-    url = "/resume/"
+    url = "/cv/"
     weight = 4
   [[menu.main]]
     name = "PGP"
