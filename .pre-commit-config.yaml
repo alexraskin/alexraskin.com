@@ -62,6 +62,8 @@ repos:
       - id: trailing-whitespace
       - id: check-merge-conflict
       - id: detect-private-key
+        # OpenPGP.js embeds the private-key armor header as a parser constant, not a real key.
+        exclude: ^assets/js/vendor/openpgp\.min\.js$
       - id: check-case-conflict
       - id: mixed-line-ending
       - id: check-added-large-files
