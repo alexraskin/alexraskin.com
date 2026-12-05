@@ -1,5 +1,5 @@
 ---
-title: "Resume"
+title: "CV"
 ---
 
 Platform and DevOps engineer with 7+ years building and running production cloud infrastructure on AWS.

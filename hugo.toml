@@ -33,7 +33,7 @@ pagination.pagerSize = 5
     url = "/setup/"
     weight = 3
   [[menu.main]]
-    name = "Resume"
+    name = "CV"
     url = "/resume/"
     weight = 4
   [[menu.main]]
