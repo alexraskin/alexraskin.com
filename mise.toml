@@ -23,11 +23,11 @@ run = 'hugo new content "posts/${usage_slug}"'
 [tasks."cv:build"]
 description = "Build the CV PDF (cv/) into static/cv/ with TeX Live in Docker"
 sources = ["cv/main.tex", "cv/cv.cls"]
-outputs = ["static/cv/alexander-raskin.pdf"]
+outputs = ["static/cv/cv.pdf"]
 run = """
 mkdir -p static/cv
 docker run --rm -v "$PWD/cv:/src:ro" -v "$PWD/static/cv:/out" -w /src texlive/texlive:latest \
-  sh -c 'latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=/tmp/build main.tex && cp /tmp/build/main.pdf /out/alexander-raskin.pdf'
+  sh -c 'latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=/tmp/build main.tex && cp /tmp/build/main.pdf /out/cv.pdf'
 """
 
 [tasks.build]

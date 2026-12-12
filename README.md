@@ -10,8 +10,8 @@ mise run dev                 # hugo server
 ## CV
 
 `cv/` holds the LaTeX CV (`main.tex`, `cv.cls`). `mise run cv:build` compiles it
-with TeX Live in Docker into `static/cv/alexander-raskin.pdf` (gitignored), served
-at `/cv/alexander-raskin.pdf`; `mise run build` runs it first, so CI needs no extra
+with TeX Live in Docker into `static/cv/cv.pdf` (gitignored), served
+at `/cv/cv.pdf`; `mise run build` runs it first, so CI needs no extra
 step. The web version at `/cv/` is `content/cv.md`; keep the two in step.
 
 ## Infrastructure and deployment
