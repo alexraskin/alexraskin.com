@@ -1,0 +1,192 @@
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[9pt]{cv} % Default font size, values from 8-12pt are recommended
+
+% Tech-stack line under each entry
+\newcommand{\stack}[1]{{\footnotesize\texttt{#1}}}
+
+% Compact bullet lists that sit right under the entry heading
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=*, nosep, before={\raggedright\setlength{\itemsep}{1pt}}, after=\vspace{2pt}}
+
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+
+{\ttfamily\fontsize{26}{30}\selectfont\bfseries Alexander Raskin}\\[4pt]
+{\large\ttfamily\color{accent}\# devops engineer}\\[8pt]
+{\small \faMapMarker\ United States \quad\textbar\quad
+\faEnvelope\ \href{mailto:alexraskin@fastmail.com}{alexraskin@fastmail.com} \quad\textbar\quad
+\faGithub\ \href{https://github.com/alexraskin}{github.com/alexraskin} \quad\textbar\quad
+\faGlobe\ \href{https://alexraskin.com}{alexraskin.com}}
+\vspace{4pt}
+
+%----------------------------------------------------------------------------------------
+%	INTRODUCTION AND SKILLS
+%----------------------------------------------------------------------------------------
+
+    \cvsect{Who Am I?}
+
+    \begin{minipage}[t]{0.38\textwidth}
+        \vspace{-\baselineskip}\raggedright
+        Platform and DevOps engineer with \textbf{7+ years building and running production cloud infrastructure on AWS}.
+
+        \vspace{6pt}
+        \textbf{Certifications}\\
+        AWS Certified Cloud Practitioner (2020)\\
+        CS400: Advanced Couchbase Operations (2023)
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.57\textwidth}
+        \vspace{-\baselineskip}\raggedright
+        \textbf{Cloud \& IaC}\\
+        Terraform • AWS (multi-account, IAM, networking, ECS/Fargate, Lambda, App Runner, S3, EC2) • Azure\par\smallskip
+
+        \textbf{CI/CD}\\
+        GitHub Actions • CircleCI • Jenkins • SaltStack • blue-green \& canary releases\par\smallskip
+
+        \textbf{Containers}\\
+        Docker • ECS • Kubernetes • Rancher\par\smallskip
+
+        \textbf{Observability}\\
+        Datadog • Observe • Prometheus • Grafana • Loki • PagerDuty • OpsGenie\par\smallskip
+
+        \textbf{Languages \& Systems}\\
+        Go • TypeScript • Python • Bash • Linux • DNS • TCP/IP • Nginx\par\smallskip
+
+        \textbf{Data}\\
+        Couchbase • RabbitMQ • Kafka • Flink • PostgreSQL
+    \end{minipage}
+
+%----------------------------------------------------------------------------------------
+%	EXPERIENCE
+%   Third \entry argument is the right-aligned employer; fill in if you want it shown.
+%----------------------------------------------------------------------------------------
+
+    \cvsect{Experience}
+
+    \begin{entrylist}
+        \entry
+        {2023 -- present}
+        {DevOps Engineer}
+        {}
+        {\begin{itemize}
+            \item Run a fully AWS-based platform across multiple accounts, with workloads on ECS/Fargate. Own release management, monitoring and AWS resource management, and carry the PagerDuty on-call rotation.
+            \item Build and maintain reusable Terraform modules used across applications and AWS accounts.
+            \item Led the move of monolith CI/CD from CircleCI to GitHub Actions, lowering costs and shortening feedback cycles.
+            \item Migrated a large Couchbase cluster from EC2 to ECS, lowering infrastructure spend and simplifying operations.
+            \item Rolled out blue-green and canary deploys on ECS with automated rollback to reduce release risk.
+            \item Automate provisioning and operational tasks with Python and Bash to cut manual work.
+            \item Gave an internal talk on Terraform Actions to share infrastructure practices.
+        \end{itemize}
+        \stack{AWS\slashsep ECS/Fargate\slashsep Terraform\slashsep GitHub Actions\slashsep Couchbase\slashsep PagerDuty\slashsep Python}
+        }
+
+        \entry
+        {2022 -- 2023}
+        {DevOps Engineer}
+        {}
+        {\begin{itemize}
+            \item Owned the game's full testing solution end to end, from the test platform to the release process.
+            \item Managed the testing platform and helped developers write and maintain Python tests to catch bugs before release.
+            \item Built a front end for the test platform, improving developer access and adoption.
+            \item Worked with developers on release management and fixing bugs before shipping.
+        \end{itemize}
+        \stack{Python\slashsep TypeScript\slashsep CI/CD}
+        }
+
+        \entry
+        {2021 -- 2022}
+        {Platform Engineer}
+        {}
+        {\begin{itemize}
+            \item Owned AWS infrastructure across multiple organization accounts, plus Datadog monitoring and OpsGenie on-call.
+            \item Built and maintained Terraform modules for shared AWS infrastructure.
+            \item Automated log transfer from production to disaster recovery AWS accounts with Lambda to meet business continuity requirements.
+            \item Wrote a Terraform module that moved applications from Heroku to AWS App Runner.
+            \item Built and configured backend infrastructure for a large internal support tool.
+        \end{itemize}
+        \stack{AWS\slashsep Terraform\slashsep Lambda\slashsep App Runner\slashsep Datadog\slashsep OpsGenie}
+        }
+
+        \entry
+        {2020 -- 2021}
+        {DevOps Engineer}
+        {}
+        {\begin{itemize}
+            \item Senior role managing AWS organization accounts, Kubernetes workloads and code deploys for new and existing customers. Led standups within an Agile cycle.
+            \item Designed and ran a production Kubernetes cluster on AWS, including stateful workloads on persistent storage.
+            \item Configured CI/CD pipelines for large WordPress customers, saving developer hours.
+            \item Migrated logging and infrastructure monitoring to Datadog and led the move to GitHub Actions deploys.
+            \item Earned AWS Certified Cloud Practitioner and helped join the AWS Partner program.
+        \end{itemize}
+        \stack{AWS\slashsep Kubernetes\slashsep GitHub Actions\slashsep Datadog}
+        }
+
+        \entry
+        {2018 -- 2020}
+        {DevOps Engineer}
+        {}
+        {\begin{itemize}
+            \item Managed datacenters across North America and Europe with daily deploys via SaltStack, and monitored video delivery for high-profile streaming clients.
+            \item Replicated an AWS data pipeline in Azure, lowering monthly costs and adding multi-cloud resilience.
+            \item Led a transit partnership that deployed 150 Gbps of fiber across six US datacenters.
+            \item Configured and ran a Flink and Kafka cluster in Docker on Azure.
+            \item Set up Rancher and Docker container orchestration across three development environments.
+            \item Automated 24/7 support coverage with Slack bots and PagerDuty, cutting on-call load and response times.
+        \end{itemize}
+        \stack{SaltStack\slashsep Azure\slashsep AWS\slashsep Kafka\slashsep Flink\slashsep Docker\slashsep Rancher}
+        }
+
+        \entry
+        {2014 -- 2018}
+        {Network Engineer}
+        {}
+        {\begin{itemize}
+            \item Supported a 6,000-user network, managed ticket escalation, and hired, trained and supervised three technicians.
+            \item Promoted from Computer Technician to Network Engineer.
+            \item Replaced the core network switch.
+            \item Deployed a network-wide monitoring solution.
+        \end{itemize}
+        }
+    \end{entrylist}
+
+%----------------------------------------------------------------------------------------
+%	PERSONAL PROJECTS
+%----------------------------------------------------------------------------------------
+
+    \cvsect{Personal Projects}
+
+    \begin{entrylist}
+        \entry
+        {\href{https://github.com/alexraskin/infrastructure}{\icon{Github}{12}{}}}
+        {\href{https://github.com/alexraskin/infrastructure}{infrastructure}}
+        {}
+        {My AWS account and homelab, as code: an HA Talos Kubernetes cluster on Proxmox deployed by Flux,
+        a NixOS edge box on Oracle Cloud that fronts public traffic over Tailscale, and AWS CI roles over GitHub OIDC,
+        IAM Identity Center and Route 53. Terraform state in S3, secrets in SOPS and SSM, all driven by mise.
+        Write-up at \link{https://alexraskin.com/posts/homelab/}{alexraskin.com/posts/homelab}.\\[2pt]
+        \stack{Terraform\slashsep Kubernetes\slashsep FluxCD\slashsep NixOS\slashsep Proxmox\slashsep AWS\slashsep Loki}
+        }
+
+        \entry
+        {\href{https://github.com/alexraskin/s1m}{\icon{Github}{12}{}}}
+        {\href{https://github.com/alexraskin/s1m}{s1m}}
+        {}
+        {A read-only terminal UI for browsing AWS Parameter Store and Secrets Manager, with fuzzy search,
+        in-app region switching and paged loading for large accounts. A fork of yumafuu/s1m that adds
+        Secrets Manager support and fuzzy search. Ships via Homebrew, \texttt{go install} and Nix.\\[2pt]
+        \stack{Go\slashsep AWS SDK\slashsep Nix}
+        }
+    \end{entrylist}
+
+    \vfill
+    \footnotesize{Latest version: \link{https://alexraskin.com/cv/}{alexraskin.com/cv}.
+    Source: \link{https://github.com/alexraskin/alexraskin.com/tree/main/cv}{github.com/alexraskin/alexraskin.com}.}
+
+%----------------------------------------------------------------------------------------
+
+\end{document}
