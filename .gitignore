@@ -9,3 +9,5 @@ infrastructure/terraform/*.auto.tfvars
 public/
 resources/_gen/
 .hugo_build.lock
+# CV PDF, built from cv/ by `mise run cv:build`
+static/cv/cv.pdf

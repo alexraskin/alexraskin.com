@@ -3,6 +3,8 @@ title: "CV"
 aliases: ["/resume/"]
 ---
 
+[Download PDF](/cv/cv.pdf)
+
 Platform and DevOps engineer with 7+ years building and running production cloud infrastructure on AWS.
 
 ## DevOps Engineer · 2023 – present
