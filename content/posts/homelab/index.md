@@ -11,6 +11,8 @@ I run a Kubernetes cluster in my homelab. It is nine VMs on a single Proxmox box
 
 Three are control plane nodes with embedded etcd. Three are workers. Three are tainted database workers. It runs on [Talos Linux](https://www.talos.dev).
 
+![Cluster](cluster.svg)
+
 Talos has no SSH and no shell. It takes its whole configuration through its own API. I like that. There is nothing to log into and fix by hand.
 
 The full setup is public in my [infrastructure repo](https://github.com/alexraskin/infrastructure). It is not a template. You should not try to `terraform apply` it. The addresses, VM IDs, and zone IDs are mine. It is there as a worked example, and because I am quite fond of it.
